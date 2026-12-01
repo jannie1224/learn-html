@@ -1,210 +1,148 @@
-<!DOCTYPE html> <!--文件類型宣告-->
-<html><!--*網頁所有資訊都放在html內-->
+# HTML 學習筆記：從零開始的網頁征途
 
-<head></head>
-<!--*頭部的內容不會顯示在網頁之中，是一些後台資料
-example:文件的字幅編碼、關鍵字、程式腳本-->
-<body></body>
-<!--*用戶可以看到的內容
-example:網頁文字、圖片、按鈕-->
-</html>
+> 💡 **快速生成模板技巧**：在編輯器中輸入 `!` 並按下 `Tab` 鍵，即可自動生成標準的 HTML5 基礎架構。
 
+---
 
+## 1. 基礎網頁架構
 
+一個標準的 HTML 檔案包含以下核心標籤：
 
-<!--*如果覺得每次開新html就要在打這些很麻煩
-按!+tab 可以自動生成-->
-<!DOCTYPE html>
-<html lang="en"><!--*網頁使用語言-->
-<!--(zh-Hant : 中文繁體)
-(zh-Hans : 中文簡體)
-(zh-CN : 中國大陸)
-(zh-HK : 香港)
-(zh-MO : 澳門)
-(en : 英文)-->
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>學習html的征途</title><!--*網站名稱-->
-    <link rel="stylesheet" href="style.css">
-    <!--*連接到css，rel是定義文件之間的關係
-    stylesheet:引入外部css樣式表-->
-    
+* `<!DOCTYPE html>`：文件類型宣告，告訴瀏覽器這是一份 HTML5 文件。
+* `<html lang="zh-Hant">`：網頁的根元素，所有資訊都包在裡面。`lang` 用於設定網頁語系（例如：`zh-Hant` 繁體中文、`zh-Hans` 簡體中文、`en` 英文）。
+* `<head>`：網頁的「後台資料」，內容**不會**直接顯示在畫面上。
+  * `<meta charset="UTF-8">`：設定字元編碼，防止中文變亂碼。
+  * `<meta name="viewport" content="width=device-width, initial-scale=1.0">`：讓網頁在手機或不同尺寸螢幕上能正常縮放（RWD 基礎）。
+  * `<title>`：顯示在瀏覽器分頁上的網站名稱。
+  * `<link rel="stylesheet" href="style.css">`：引入外部 CSS 樣式表（`rel` 定義文件關係）。
+* `<body>`：使用者**看得到**的所有網頁內容（文字、圖片、按鈕等）。
 
-</head>
-<body>
-    <header><!--*包含網站的logo等首頁相關的資訊-->
-    <botton class="menu">&#9776;</botton><!--增加一個按鈕做漢堡選單，&#9776;是漢堡選單的字符代碼-->
-    <h1>我不知道要寫啥</h1>
-    <nav>
-    <ul><!--*也是清單列表，前面加點-->
-        <li><a href="#">ul看起來</a></li>
-        <li><a href="#">看起來</a></li>
-        <li><a href="#">超像平時看得</a></li>
-        <li><a href="#">連結列表</a></li>
-    </ul>
-    </nav><!--*用來放置網站的導覽列貨主選單-->
-    </header>
+---
 
+## 2. 語意化結構標籤 (Semantic Tags)
 
-    <main>
-    <section class="one">
-    <!--在section後加上class可以在css分開設計section-->
-    <!--也可以重複使用class讓section一模一樣-->
-    <!--*將main分成幾個部分-->
-    <!--*主網頁內容-->
-    <h1>學習html的征途</h1><!--*heading的層級-->
-    <h2>heading層級到底差在哪呢?</h2>
-    <!--<h3>heading層級到底差在哪呢?</h3>
-    <h4>heading層級到底差在哪呢?</h4>
-    <h5>heading層級到底差在哪呢?</h5>
-    <h6>heading層級到底差在哪呢?</h6>-->
-    <p>h6對近視的人真是不友好</p>
-    <p><a href="#(代表要輸入網址，但我還沒想好要放啥)">學習a標籤</a></p>
-    <!--*代表內文
-    *以上這些是區塊元素，一個動作就要一行-->
-    </section>
-    <section class="two">
-    <!--*行內元素，有多少內容就佔多少空間-->
-    <p><strong>學習行內元素</strong></p><!--*這是粗體字喔-->
-    <p><em>學習行內元素</em></p><!--*這是斜體字喔-->   
-    </section>
+使用語意化標籤能讓程式碼更易讀，也有助於 Google SEO 搜尋引擎理解網頁結構：
 
-  <!--
-    <section class="three">
-    <p><a href="#(代表要輸入網址，但我還沒想好要放啥)">學習a標籤</a></p>-->
-    <!--*這是a標籤，做其他網頁連結，要用href來給定連結-->
-    <!--<ol>*做清單列表，前面加數字-->
-        <!--<li>第一項目</li>*清單的內容，每個li代表清單的一個項目
-        <li>第二項目</li>
-        <li>第三項目</li>
-    </ol>-->
-    <!--<ul>*也是清單列表，前面加點
-        <li><a href="#">ul和ol的差別</a></li>
-        <li><a href="#">看起來</a></li>
-        <li><a href="#">超像平時看得</a></li>
-        <li><a href="#">連結列表</a></li>
-    </ul>
-    </section>-->
-    <section class="four">
-    <!--*引述他人文字或標註座右銘-->
-    <img src="my-avatar.jpg" alt="我的自我介紹照片">
-   
-    <!--*有cite可以標示引用的來源網址
-    *br可以換行
-    *img 貼圖片，在html中屬於區塊元素，會佔一行
-    src 放圖片網址或資料夾路徑，
-    alt 給圖片做說明，是在圖片沒法正確顯示的時候出現，可以讓視障者使用-->
-    <div class="info"><!--div將一個區塊再切分-->
-    <h2>為了美觀，我多加了一點東東</h2>
-    <p>又要加東西</p>
-    </div>
-    </section>
-    <!--<blockquote cite="#">"我要引述啥，<br>引述我自己話?"</blockquote>-->
+* `<header>`：網頁頁首，通常包含網站 Logo、主標題與導覽列。
+* `<nav>`：網站的導覽列或主選單。
+* `<main>`：網頁的核心主要內容。
+* `<section class="名稱">`：將 `<main>` 切分成不同的獨立區塊。加上 `class` 方便在 CSS 中個別設計或重複套用樣式。
+* `<article>`：獨立的文章或產品介紹區塊（例如：商品卡片）。搜尋引擎會優先抓取裡面的標題與描述作為搜尋結果摘要。
+* `<footer>`：網頁頁尾，放在最下方，通常放版權宣告或聯絡資訊。
+* `<div>`：沒有語意的純容器，單純用來將區塊再切分、方便排版。
 
-    <section class="things">
-        <article>
-            <img src="things 1.png" alt="鮭魚罐頭">
-            <h3>轉生成為勇者肋骨中的鮭魚罐頭</h3>
-            <p>超級好吃<br>連女神大人都說好吃</p>
-       </article>
-         <article>
-            <img src="things 2.png" alt="勇者的第十一根肋骨">
-            <h3>轉生成為勇者肋骨中的<br>勇者的第十一根肋骨</h3>
-            <p>肋骨的眼神雖然可愛<br>但你長的有點像蟲蟲</p>
-        </article>
-         <article>
-            <img src="things 3.png" alt="番茄勇者">
-            <h3>轉生成為勇者肋骨中的番茄勇者</h3>
-            <p>超級厲害<br>用蔬菜之身打敗了魔王</p>
-        </article>
-        <!--google會認為這是一個獨立的產品介紹（或文章內容）
-        這裡有明確的標題和描述。當未來有人在 Google 搜尋「轉生 鮭魚罐頭」時
-        Google 就會優先把這段 <article> 的內容抓出來，呈現給搜尋的使用者看-->
-    </section>
+---
 
-    <section class="form">
-        <p>接下來是表單系列</p>
-        <!--form做表單，加上type，placehoider 給使用者看到的資訊，required代表一定要填-->
-        <form>
-            <input type="email" placeholder="請輸入Email" required>
-            <input type="text" placceholder="一般文字輸入">
-            <input type="password" placeholder="密碼(會變點點)">
-            <input type="date"><!--日期選擇器-->
+## 3. 文字、連結與清單
 
-            <div class="container">
-            <input type="checkbox" id="hobby"> <label for="hobby">打電動</label>
-            <!-- id="hobby" 和 for="hobby" 是為了把「小方框」和「打電動」這三個字綁在一起
-             不管是點擊小方框，還是直接點擊「打電動」這三個字，都可以觸發勾選，這能大幅提升使用者的操作體驗-->
-            <br><input type="checkbox" id="hobby_movie"> <label for="hobby_movie">看電影</label>
-            <input type="checkbox" id="hobby_music"> <label for="hobby_music">聽音樂</label>
-            <!--如果要在加標籤，就要在打一個，id不能重複-->
-            <!-- 單選鈕 (name一樣的只能選一個) -->
-            <input type="radio" name="gender" id="m"> <label for="m">男</label>
-            <input type="radio" name="gender" id="f"> <label for="f">女</label>
-            <botton type="submit">送出</botton> 
-            <!--用botton做送出按鈕-->
+### 標題與段落（區塊元素：一個標籤佔滿一整行）
+* `<h1>` ~ `<h6>`：標題層級，`<h1>` 最大且最重要（一頁通常只有一個），`<h6>` 最小。
+* `<p>`：一般內文段落。
+* `<br>`：強制換行。
 
-            </div>
-            
-        </form>
-    </section>
+### 行內元素（有多少內容就佔多少空間，不會自動換行）
+* `<strong>`：粗體字（帶有強調語意）。
+* `<em>`：斜體字。
+* `<a href="網址">`：超連結標籤，透過 `href` 屬性指定目標網址（若尚未決定網址可先填 `#`）。
 
-    <section class="new">
-    <!--建立表格-->
-    <table border="1"><!--border="1" 可以幫表格加上基礎邊框-->
-     <thead>
-        <tr>
-            <!--標題 一橫列-->
-            <th>轉生對象</th>
-            <th>戰力指數</th>
-            <th>評價</th>
-        </tr>
-     </thead>
-     <tbody>
-        <tr>
-            <!--這裡是內容-->
-            <td>鮭魚罐頭</td>
-            <td>9999</td>
-            <td>超級好吃<br>連女神都喜歡</td>  
-        </tr>
-          <tr>
-            <td>勇者的第十一根肋骨</td>
-            <td>10</td>
-            <td>長得有點像蟲蟲<br>但眼神很可愛</td>  
-        </tr>
-         <tr>
-            <td>番茄勇者</td>
-            <td>8500</td>
-            <td>用熟到爆的蔬菜之身打敗了魔王</td>  
-        </tr>
-     </tbody>
-    </table>
+### 清單列表
+* `<ul>`：無序清單（項目符號為圓點），常搭配 `<nav>` 製作導覽列。
+* `<ol>`：有序清單（項目符號為數字 `1, 2, 3...`）。
+* `<li>`：清單內的每一個項目，必須包在 `<ul>` 或 `<ol>` 裡面。
 
-    <br>
-    <select>
-    <option>鮭魚罐頭</option>
-    <option>番茄勇者</option>
-    </select>
+### 引述文字
+* `<blockquote cite="來源網址">`：引述他人文字或座右銘，`cite` 可標示出處。
 
-    </section>
+---
 
-    <!--<iframe src="#" width="560" height="315" frameborder="0" allowfullscreen loading="lazy"></iframe>-->
-    <!--allowfullscreen 允許全螢幕觀看
-        frameborder 影片邊框
-        loading="lazy" 讓頁面到該區域才載入，提升網頁開啟速度-->
+## 4. 圖片與多媒體
 
-    <!--可以加入google地圖或Youtube影片網址-->
-   
+### 圖片 `<img>`
+```html
+<img src="my-avatar.jpg" alt="我的自我介紹照片">
+```
+* `src`：放圖片的網址或資料夾相對路徑。
+* `alt`：圖片替代文字。當圖片載入失敗時會顯示，也是視障者螢幕閱讀器讀取的內容（對 SEO 很重要）。
+* *(註：`<img>` 在預設中其實是行內替換元素，但常透過 CSS 設為區塊處理)*
 
-    </main>
+### 嵌入外部資源 `<iframe>`
+```html
+<iframe src="網址" width="560" height="315" frameborder="0" allowfullscreen loading="lazy"></iframe>
+```
+* 用於嵌入 YouTube 影片或 Google 地圖。
+* `allowfullscreen`：允許全螢幕觀看。
+* `loading="lazy"`：延遲載入，等使用者滑動到該區域才載入資源，能提升網頁開啟速度。
 
-    <footer>
-    <!--*放在網頁的最下方-->
-    <p>真的不知道要放啥</p>
-    </footer>
-    <!--<script src="script.js"></script>-->
-    <!--用來連結js，可以放在head裡面和body底部
-    但放body底部比較好，因為可以保證html先跑完，js才能正確抓到按鈕或文字-->
-</body>
-</html>
+---
+
+## 5. 表單元件 `<form>`
+
+用來收集使用者輸入的資料：
+
+### 常見輸入框 `<input>`
+* `type="email"`：Email 輸入框（會自動驗證格式）。
+* `type="text"`：一般單行文字輸入框。
+* `type="password"`：密碼輸入框（輸入內容會變成圓點隱藏）。
+* `type="date"`：日期選擇器。
+* **常用屬性**：
+  * `placeholder="提示文字"`：顯示在輸入框內的灰色提示字。
+  * `required`：設定為必填欄位。
+
+### 核取方塊 (複選) 與 單選鈕
+```html
+<!-- 複選框：id 與 label 的 for 綁定後，點擊文字也能勾選 -->
+<input type="checkbox" id="hobby">
+<label for="hobby">打電動</label>
+
+<!-- 單選鈕：相同的 name 屬性會被歸為同一組，只能擇一 -->
+<input type="radio" name="gender" id="m">
+<label for="m">男</label>
+<input type="radio" name="gender" id="f">
+<label for="f">女</label>
+```
+> ⚠️ **注意**：每個元素的 `id` 在同一份網頁中**絕對不能重複**。
+
+### 下拉式選單與按鈕
+* **下拉選單**：使用 `<select>` 包住多個 `<option>`。
+* **按鈕**：`<button type="submit">送出</button>`（可用於表單送出，或像 `☰` 製作手機版漢堡選單）。
+
+---
+
+## 6. 表格 `<table>`
+
+用來呈現結構化的二維數據：
+
+```html
+<table border="1"> <!-- border="1" 加上基礎邊框 -->
+  <thead> <!-- 表格標題區 -->
+    <tr> <!-- Table Row：一橫列 -->
+      <th>轉生對象</th> <!-- Table Header：標題儲存格（預設粗體置中） -->
+      <th>戰力指數</th>
+    </tr>
+  </thead>
+  <tbody> <!-- 表格內容區 -->
+    <tr>
+      <td>鮭魚罐頭</td> <!-- Table Data：一般資料儲存格 -->
+      <td>9999</td>
+    </tr>
+  </tbody>
+</table>
+```
+
+---
+
+## 7. 引入 JavaScript
+
+```html
+<script src="script.js"></script>
+```
+* 雖然 `<script>` 可以放在 `<head>` 或 `<body>` 底部，但**建議放在 `<body>` 結束標籤的正上方**。
+* **原因**：確保瀏覽器先把所有的 HTML 標籤（按鈕、文字等）都渲染完成後，再執行 JavaScript，避免程式抓不到網頁元素而報錯。
+
+---
+
+## 🔧 程式碼除錯小提醒（幫你抓出的小筆誤）
+
+1. **按鈕標籤拼字**：程式碼中的 `<botton>` 拼錯囉，正確寫法是 `<button>`（`u` 不是 `o`）。
+2. **屬性拼字**：表單中的 `placceholder` 多打了一個 `c`，正確寫法是 `placeholder`。
+3. **重複宣告**：你的檔案最上方有兩組完整的 `<html>...</html>` 結構，實際開發時一個網頁只需要保留一組即可。
